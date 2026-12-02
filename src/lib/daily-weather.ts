@@ -1,3 +1,5 @@
+import { curiosidadHtml } from './curiosidades';
+
 const CITY = 'Santander';
 const LATITUDE = 43.4623;
 const LONGITUDE = -3.80998;
@@ -97,6 +99,30 @@ async function sendFailureAlert(reason: string): Promise<void> {
   }
 }
 
+// Monta el HTML del aviso diario. Se usa en el envío real y en la vista previa.
+// "today" es la fecha del envío (AAAA-MM-DD, hora de Santander): si tiene curiosidad, se añade.
+export function buildEmailHtml(headline: string, advice: string, maxRain: number, today: string): string {
+  return `
+    <!doctype html>
+    <html lang="es">
+      <body style="margin:0;padding:32px;background:#f4f5ef;color:#203b35;font-family:Arial,sans-serif">
+        <main style="max-width:560px;margin:0 auto;padding:28px;background:#fff;border-radius:12px">
+          <p style="color:#75827b;font-size:13px">AVISO DEL TIEMPO · SANTANDER</p>
+          <h1 style="font-size:24px">${escapeHtml(headline)}</h1>
+          <p>🚶 Salida de casa (${WINDOW_LABEL}): probabilidad de lluvia de hasta el <strong>${Math.round(maxRain)}%</strong>.</p>
+          <p>${escapeHtml(advice)}</p>
+          <p style="margin:24px 0">
+            <a href="${SITE_URL}" style="display:inline-block;padding:12px 18px;background:#245649;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">¿Sales a otra hora? Mira tu tramo</a>
+          </p>${curiosidadHtml(today)}
+          <p>Recibes este mensaje porque te suscribiste al aviso diario del tiempo de Santander.</p>
+          <p style="margin-top:28px;font-size:12px;color:#75827b">
+            <a href="{{ unsubscribe }}" style="color:#245649">Darme de baja</a>
+          </p>
+        </main>
+      </body>
+    </html>`;
+}
+
 async function fail(reason: string, status = 502): Promise<Response> {
   console.error(`Daily weather email failed: ${reason}`);
   await sendFailureAlert(reason);
@@ -169,25 +195,7 @@ export async function sendDailyWeather(request: Request): Promise<Response> {
     const advice = rainExpected
       ? 'Es probable que te mojes de camino al trabajo.'
       : 'En principio llegas seco al trabajo. Aunque en Santander nunca se sabe…';
-    const content = `
-      <!doctype html>
-      <html lang="es">
-        <body style="margin:0;padding:32px;background:#f4f5ef;color:#203b35;font-family:Arial,sans-serif">
-          <main style="max-width:560px;margin:0 auto;padding:28px;background:#fff;border-radius:12px">
-            <p style="color:#75827b;font-size:13px">AVISO DEL TIEMPO · SANTANDER</p>
-            <h1 style="font-size:24px">${escapeHtml(headline)}</h1>
-            <p>🚶 Salida de casa (${WINDOW_LABEL}): probabilidad de lluvia de hasta el <strong>${Math.round(maxRain)}%</strong>.</p>
-            <p>${escapeHtml(advice)}</p>
-            <p style="margin:24px 0">
-              <a href="${SITE_URL}" style="display:inline-block;padding:12px 18px;background:#245649;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">¿Sales a otra hora? Mira tu tramo</a>
-            </p>
-            <p>Recibes este mensaje porque te suscribiste al aviso diario del tiempo de Santander.</p>
-            <p style="margin-top:28px;font-size:12px;color:#75827b">
-              <a href="{{ unsubscribe }}" style="color:#245649">Darme de baja</a>
-            </p>
-          </main>
-        </body>
-      </html>`;
+    const content = buildEmailHtml(headline, advice, maxRain, today);
 
     const campaignResponse = await fetch('https://api.brevo.com/v3/emailCampaigns', {
       method: 'POST',
