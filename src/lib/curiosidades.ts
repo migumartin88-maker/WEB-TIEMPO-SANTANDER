@@ -1,0 +1,35 @@
+// "Los archivos secretos de la bahía": curiosidad que se añade al aviso de los viernes.
+// Solo aparece la curiosidad cuya fecha (día de envío, hora de Santander) coincide con la de hoy.
+// Si hoy no hay ninguna, el aviso sale exactamente igual que siempre.
+
+const TITULO = 'Los archivos secretos de la bahía';
+
+type Curiosidad = { emoji: string; texto: string };
+
+const CURIOSIDADES: Record<string, Curiosidad> = {
+  '2026-12-04': {
+    emoji: '☔',
+    texto: 'Si noviembre te ha parecido que no paraba de llover, no era impresión tuya: es, de media, el mes más lluvioso del año en Santander, con lluvia casi uno de cada dos días. Así que si has sacado el paraguas más que nunca, no estás solo. Ánimo, que lo peor del año ya casi ha pasado 😉',
+  },
+};
+
+function escapar(texto: string): string {
+  return texto.replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[c] ?? c);
+}
+
+// Devuelve el bloque HTML de la curiosidad de esa fecha, o '' si no hay ninguna.
+export function curiosidadHtml(fecha: string): string {
+  const curiosidad = CURIOSIDADES[fecha];
+  if (!curiosidad) return '';
+  return `
+            <div style="margin:28px 0 0;padding:18px 20px;background:#f4f5ef;border-radius:10px">
+              <p style="margin:0 0 8px;font-weight:bold;font-size:16px">${escapar(curiosidad.emoji)} ${escapar(TITULO)}</p>
+              <p style="margin:0">${escapar(curiosidad.texto)}</p>
+            </div>`;
+}
