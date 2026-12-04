@@ -28,7 +28,7 @@ export function curiosidadHtml(fecha: string): string {
   const curiosidad = CURIOSIDADES[fecha];
   if (!curiosidad) return '';
   return `
-            <div style="margin:28px 0 0;padding:18px 20px;background:#f4f5ef;border-radius:10px">
+                        <div style="margin:28px 0 0;padding:16px 18px;background:#ffffff;border:1px solid #d6ddd6;border-left:4px solid #245649;border-radius:10px">
               <p style="margin:0 0 8px;font-weight:bold;font-size:16px">${escapar(curiosidad.emoji)} ${escapar(TITULO)}</p>
               <p style="margin:0">${escapar(curiosidad.texto)}</p>
             </div>`;
