@@ -108,6 +108,7 @@ export function buildEmailHtml(headline: string, advice: string, maxRain: number
       <body style="margin:0;padding:32px;background:#f4f5ef;color:#203b35;font-family:Arial,sans-serif">
         <main style="max-width:560px;margin:0 auto;padding:28px;background:#fff;border-radius:12px">
           <p style="color:#75827b;font-size:13px">AVISO DEL TIEMPO · SANTANDER</p>
+          <img src="https://www.sacoparaguas.es/${maxRain >= RAIN_THRESHOLD ? 'muneco-lluvia' : 'muneco-sol'}.png" width="120" height="120" alt="" style="display:block;width:120px;height:120px;margin:4px 0 0;border:0">
           <h1 style="font-size:24px">${escapeHtml(headline)}</h1>
           <p>🚶 Salida de casa (${WINDOW_LABEL}): probabilidad de lluvia de hasta el <strong>${Math.round(maxRain)}%</strong>.</p>
           <p>${escapeHtml(advice)}</p>
