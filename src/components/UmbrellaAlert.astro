@@ -37,7 +37,8 @@ const {
 
   <section class="decision-card decision-card--loading" aria-live="polite" aria-atomic="true">
     <div class="weather-illustration" aria-hidden="true">
-      <svg viewBox="0 0 120 90" role="img">
+      <img class="weather-figure" data-weather-figure src="/muneco-sol.png" alt="" width="90" height="90" hidden />
+      <svg data-weather-placeholder viewBox="0 0 120 90" role="img">
         <rect width="120" height="90" rx="14" fill="#d9e8c7" />
         <circle cx="87" cy="27" r="13" fill="#f3c95c" />
         <path d="M0 64c19-11 34-10 53 0 17 9 38 7 67-8v34H0z" fill="#82b28a" />
@@ -172,6 +173,21 @@ const {
     const maxGust = app.querySelector('[data-max-gust]');
     const emailForm = app.querySelector('[data-email-form]');
     const emailStatus = app.querySelector('[data-email-status]');
+    const weatherFigure = app.querySelector('[data-weather-figure]');
+    const weatherPlaceholder = app.querySelector('[data-weather-placeholder]');
+
+    // Muñequito: con paraguas si toca paraguas; con gafas de sol si no. Mientras carga o si hay error, el paisaje.
+    function showFigure(needsUmbrella) {
+      if (!weatherFigure || !weatherPlaceholder) return;
+      if (needsUmbrella === null) {
+        weatherFigure.hidden = true;
+        weatherPlaceholder.style.display = '';
+        return;
+      }
+      weatherFigure.src = needsUmbrella ? '/muneco-lluvia.png' : '/muneco-sol.png';
+      weatherFigure.hidden = false;
+      weatherPlaceholder.style.display = 'none';
+    }
     let weatherData;
     let baseTime;
 
@@ -331,6 +347,7 @@ const {
       card.classList.remove('decision-card--loading', 'decision-card--rain', 'decision-card--wind');
       if (needsUmbrella) card.classList.add('decision-card--rain');
       else if (strongWind) card.classList.add('decision-card--wind');
+      showFigure(needsUmbrella);
       app.querySelector('.metric--rain').dataset.level = rainLevel;
       app.querySelector('.metric--wind').dataset.level = windLevel;
       app.querySelector('.metric--gust').dataset.level = gust >= 60 ? 'high' : gust >= 40 ? 'moderate' : 'low';
@@ -394,6 +411,7 @@ const {
       } catch {
         card.classList.remove('decision-card--loading');
         card.classList.add('decision-card--wind');
+        showFigure(null);
         verdict.textContent = 'Previsión no disponible';
         decisionCopy.textContent = 'No podemos comprobar la lluvia ahora mismo. Inténtalo de nuevo en unos instantes.';
         error.hidden = false;
@@ -487,6 +505,9 @@ const {
   }
 
   .weather-illustration svg { display: block; width: 100%; height: 100%; }
+  .weather-illustration:has(.weather-figure:not([hidden])) { height: 90px; background: #f4f5ef; }
+  .weather-figure { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .weather-figure[hidden] { display: none; }
   .decision-content { min-width: 0; }
 
   .decision-kicker {
@@ -736,6 +757,7 @@ const {
   @media (max-width: 520px) {
     .decision-card { grid-template-columns: 78px minmax(0, 1fr); gap: 14px; padding: 21px 18px; }
     .weather-illustration { width: 78px; height: 64px; }
+    .weather-illustration:has(.weather-figure:not([hidden])) { height: 78px; }
     .decision-kicker { text-align: left; }
     .decision-content h2 { font-size: 21px; }
     .decision-copy { font-size: 13px; }
