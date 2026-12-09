@@ -11,6 +11,10 @@ const CURIOSIDADES: Record<string, Curiosidad> = {
     emoji: '☔',
     texto: 'Si noviembre te ha parecido que no paraba de llover, no era impresión tuya: es, de media, el mes más lluvioso del año en Santander, con lluvia casi uno de cada dos días. Así que si has sacado el paraguas más que nunca, no estás solo. Ánimo, que lo peor del año ya casi ha pasado 😉',
   },
+    '2026-12-11': {
+    emoji: '☔',
+    texto: '¿Llueve "todos los días" en Santander? No tanto como dice la fama: de media, llueve algo más de un día de cada tres. Los meses más pasados por agua van de octubre a enero, y el verano suele ser la época más seca. Eso sí, llueve lo bastante a menudo como para que el paraguas nunca se jubile del todo ☂️',
+  },
 };
 
 function escapar(texto: string): string {
