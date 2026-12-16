@@ -9,7 +9,7 @@ const { city } = Astro.props;
 const items = faqFor(city);
 ---
 <section class="faq" aria-labelledby="faq-title">
-  <h2 id="faq-title">Preguntas que nos hacen en {city.name}</h2>
+  <h2 id="faq-title">Lo que nos preguntáis en {city.name}</h2>
   {items.map((item) => (
     <details class="faq-item">
       <summary>{item.question}</summary>
