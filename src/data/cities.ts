@@ -31,12 +31,12 @@ export const santander: City = {
     {
       question: '¿Qué es el viento sur?',
       answer:
-        'Es un viento cálido y seco que llega del sur, bajando de las montañas. Puede subir mucho la temperatura: hay días de otoño e invierno en los que Santander pasa de 20 grados. Casi nunca trae lluvia, pero sí rachas muy fuertes que tiran ramas, macetas y paraguas. Cuando se marcha, muchas veces vuelve la lluvia.',
+        'Es un viento cálido y seco que llega del sur, bajando de las montañas. Puede subir mucho la temperatura: hay días de otoño e invierno en los que Santander pasa de 20 grados. Casi nunca trae lluvia, pero sí rachas muy fuertes que tiran ramas, macetas y paraguas. Cuando se marcha, muchas veces vuelve la lluvia, y a veces de golpe.',
     },
     {
       question: '¿Qué es una galerna?',
       answer:
-        'Es un cambio de tiempo muy rápido típico de la costa del Cantábrico, sobre todo en primavera y verano. Después de un día de calor, entra de repente un viento fuerte desde el mar, la temperatura baja muchos grados en pocos minutos y el mar se pone bravo. Si estás en la playa o en el agua y ves nubes oscuras acercándose por el oeste, sal con tiempo.',
+        'Es un cambio de tiempo muy rápido típico de la costa del Cantábrico, sobre todo en primavera y verano. Después de un día de calor, entra de repente un viento fuerte desde el mar, la temperatura puede bajar 10 grados o más en poco tiempo y el mar se pone bravo. Si estás en la playa o en el agua y ves nubes oscuras acercándose por el oeste, sal con tiempo. Esta web no avisa de galernas: si hay aviso de AEMET o del 112 Cantabria, hazles caso.',
     },
   ],
 };
@@ -46,22 +46,27 @@ const commonFaq: FaqItem[] = [
   {
     question: '¿Llevo paraguas hoy?',
     answer:
-      'Arriba eliges a qué hora sales y a qué hora vuelves, y te decimos si te vas a mojar. Si la probabilidad de lluvia pasa del 50 %, llévate el paraguas. Si además sopla fuerte, también te avisamos: aquí el viento cuenta tanto como la lluvia.',
+      'Arriba eliges el rato que vas a estar en la calle, de media hora a 4 horas, y te decimos qué posibilidades hay de que llueva. Si sale un 50 % o más, es decir, la mitad de posibilidades o más, llévate el paraguas. Y si sopla fuerte, también te avisamos: aquí el viento cuenta tanto como la lluvia.',
   },
   {
     question: '¿Va a llover hoy en {ciudad}?',
     answer:
-      'Te enseñamos lo que va a pasar en las próximas 4 horas, en tramos de media hora. Verás tres datos: la probabilidad de lluvia, el viento y las rachas, que son los golpes de viento más fuertes. El color te lo resume: verde, tranquilo; amarillo, atento; rojo, mejor ir preparado.',
+      'Puedes mirar cualquier rato de las próximas 4 horas. Te enseñamos lo peor que se espera en ese rato: la probabilidad de lluvia, el viento y las rachas, que son los golpes de viento más fuertes. El color te lo resume: verde, tranquilo; amarillo, atento; rojo, mejor ir preparado.',
+  },
+  {
+    question: '¿A qué hora va a llover hoy?',
+    answer:
+      'Cambia arriba la hora de inicio y de fin y mira cómo cambia el porcentaje: así ves en qué momento hay más riesgo, dentro de las próximas 4 horas.',
   },
   {
     question: '¿Y mañana?',
     answer:
-      'La web mira solo las próximas horas, que es cuando la previsión más acierta. Para mañana, apúntate al aviso gratuito: cada día a las 7:30 te llega un correo que te dice si necesitas paraguas para salir de casa. Puedes darte de baja cuando quieras.',
+      'La web mira solo las próximas horas, que es cuando la previsión más acierta. Si quieres saberlo cada mañana sin entrar, apúntate al aviso gratuito: a las 7:30 te llega un correo que te dice si va a llover entre las 7:30 y las 9:30, justo cuando sales de casa. Puedes darte de baja cuando quieras.',
   },
   {
     question: '¿Cuándo no merece la pena el paraguas?',
     answer:
-      'Cuando hay rachas de más de 60 km/h: con ese viento el paraguas se da la vuelta o se rompe, y acabará del revés antes de llegar a {sitio}. Mejor un chubasquero o una chaqueta con capucha. Entre 40 y 60 km/h aguanta, pero agárralo bien en las esquinas y cerca del mar.',
+      'Cuando las rachas llegan a 60 km/h o el viento sale en rojo: el paraguas acabará del revés antes de llegar a {sitio}. Mejor un chubasquero o una chaqueta con capucha. Entre 40 y 60 km/h aguanta, pero agárralo fuerte en las esquinas y cerca del mar.',
   },
 ];
 
