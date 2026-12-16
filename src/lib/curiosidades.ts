@@ -15,6 +15,10 @@ const CURIOSIDADES: Record<string, Curiosidad> = {
     emoji: '☔',
     texto: '¿Llueve "todos los días" en Santander? No tanto como dice la fama: de media, llueve algo más de un día de cada tres. Los meses más pasados por agua van de octubre a enero, y el verano suele ser la época más seca. Eso sí, llueve lo bastante a menudo como para que el paraguas nunca se jubile del todo ☂️',
   },
+    '2026-12-18': {
+    emoji: '☁️',
+    texto: 'Si has disfrutado del sol a principios de semana, guárdalo como un tesoro: diciembre es, de media, el mes con menos sol del año en Santander, con algo más de dos horas al día, frente a unas seis en julio. La buena noticia: el lunes llega el día más corto del año y, a partir de ahí, la luz empieza a volver poco a poco 🌅',
+  },
 };
 
 function escapar(texto: string): string {
