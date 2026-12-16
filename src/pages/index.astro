@@ -3,6 +3,8 @@ import Analytics from '@vercel/analytics/astro';
 import { inject } from '@vercel/analytics';
 inject();
 import UmbrellaAlert from '../components/UmbrellaAlert.astro';
+import CityFaq from '../components/CityFaq.astro';
+import { santander as city } from '../data/cities';
 export const prerender = true;
 ---
 <!doctype html>
@@ -19,9 +21,9 @@ export const prerender = true;
     <meta name="application-name" content="Saco paraguas" />
     <meta
       name="description"
-      content="Consulta la lluvia y el viento previstos en Santander para el tramo horario que elijas."
+      content={`¿Va a llover hoy en ${city.name}? Mira la probabilidad de lluvia y las rachas de viento de las próximas horas, tramo a tramo. Y si quieres, te avisamos cada mañana a las 7:30.`}
     />
-    <title>¿Va a llover hoy en Santander? | Lluvia y viento</title>
+    <title>{`¿Llevo paraguas hoy? Lluvia en ${city.name} por horas | Saco paraguas`}</title>
     <link rel="canonical" href="https://www.sacoparaguas.es/" />
     <meta name="google-site-verification" content="sBD52txQDNbeVm9vaQnaVYeBu5Mu8-xcfer47z2Ztlg" />
     <meta property="og:type" content="website" />
@@ -68,7 +70,8 @@ export const prerender = true;
   </head>
   <body>
     <main>
-      <UmbrellaAlert city="Santander" latitude={43.4623} longitude={-3.80998} timezone="Europe/Madrid" threshold={50} />
+      <UmbrellaAlert city={city.name} latitude={city.latitude} longitude={city.longitude} timezone={city.timezone} threshold={50} />
+      <CityFaq city={city} />
     </main>
     <Analytics />
   </body>

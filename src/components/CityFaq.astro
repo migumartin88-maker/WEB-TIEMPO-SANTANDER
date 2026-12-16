@@ -1,0 +1,68 @@
+---
+import { faqFor, type City } from '../data/cities';
+
+interface Props {
+  city: City;
+}
+
+const { city } = Astro.props;
+const items = faqFor(city);
+---
+<section class="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Preguntas que nos hacen en {city.name}</h2>
+  {items.map((item) => (
+    <details class="faq-item">
+      <summary>{item.question}</summary>
+      <p>{item.answer}</p>
+    </details>
+  ))}
+</section>
+
+<style>
+  .faq {
+    margin-top: 14px;
+    padding: 18px 20px 8px;
+    border: 1px dashed #d5dad3;
+    border-radius: 12px;
+  }
+
+  .faq h2 {
+    margin: 0 0 6px;
+    color: #203b35;
+    font: 700 15px/1.3 'Manrope', sans-serif;
+  }
+
+  .faq-item { border-top: 1px solid #e6e9e3; }
+  .faq-item:first-of-type { border-top: 0; }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    color: #203b35;
+    font: 600 13px/1.35 'DM Sans', sans-serif;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker { display: none; }
+
+  .faq-item summary::after {
+    content: '+';
+    flex: none;
+    color: #75827b;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .faq-item[open] summary::after { content: '–'; }
+
+  .faq-item p {
+    margin: 0 0 12px;
+    color: #75827b;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+</style>
