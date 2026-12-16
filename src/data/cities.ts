@@ -46,12 +46,12 @@ const commonFaq: FaqItem[] = [
   {
     question: '¿Llevo paraguas hoy?',
     answer:
-      'Arriba eliges el rato que vas a estar en la calle, de media hora a 4 horas, y te decimos qué posibilidades hay de que llueva. Si sale un 50 % o más, es decir, la mitad de posibilidades o más, llévate el paraguas. Y si sopla fuerte, también te avisamos: aquí el viento cuenta tanto como la lluvia.',
+      'Arriba eliges el rato que vas a estar en la calle y te decimos qué posibilidades hay de que llueva. Si sale un 50 % o más, llévate el paraguas. Y si sopla fuerte, también te avisamos: aquí el viento cuenta tanto como la lluvia.',
   },
   {
     question: '¿Va a llover hoy en {ciudad}?',
     answer:
-      'Puedes mirar cualquier rato de las próximas 4 horas. Te enseñamos lo peor que se espera en ese rato: la probabilidad de lluvia, el viento y las rachas, que son los golpes de viento más fuertes. El color te lo resume: verde, tranquilo; amarillo, atento; rojo, mejor ir preparado.',
+      'Puedes mirar cualquier rato dentro de las próximas 4 horas. Te enseñamos la probabilidad de lluvia, el viento y las rachas, que son los golpes de viento más fuertes. El color te lo resume: verde, tranquilo; amarillo, atento; rojo, mejor ir preparado.',
   },
   {
     question: '¿A qué hora va a llover hoy?',
@@ -61,7 +61,7 @@ const commonFaq: FaqItem[] = [
   {
     question: '¿Y mañana?',
     answer:
-      'La web mira solo las próximas horas, que es cuando la previsión más acierta. Si quieres saberlo cada mañana sin entrar, apúntate al aviso gratuito: a las 7:30 te llega un correo que te dice si va a llover entre las 7:30 y las 9:30, justo cuando sales de casa. Puedes darte de baja cuando quieras.',
+      'La web mira solo las próximas horas, que es cuando la previsión es más certera. Si quieres saberlo cada mañana sin entrar, apúntate al aviso gratuito: a las 7:30 te llega un correo que te dice si va a llover entre las 7:30 y las 9:30, justo cuando sales de casa. Puedes darte de baja cuando quieras.',
   },
   {
     question: '¿Cuándo no merece la pena el paraguas?',
