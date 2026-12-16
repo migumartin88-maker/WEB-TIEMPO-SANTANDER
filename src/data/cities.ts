@@ -31,12 +31,12 @@ export const santander: City = {
     {
       question: '¿Qué es el viento sur?',
       answer:
-        'Ese viento cálido que nos deja a 25 grados en noviembre. Casi nunca trae lluvia, pero sí rachas muy fuertes.',
+        'Es un viento cálido y seco que llega del sur, bajando de las montañas. Puede subir mucho la temperatura: hay días de otoño e invierno en los que Santander pasa de 20 grados. Casi nunca trae lluvia, pero sí rachas muy fuertes que tiran ramas, macetas y paraguas. Cuando se marcha, muchas veces vuelve la lluvia.',
     },
     {
       question: '¿Qué es una galerna?',
       answer:
-        'Un golpe de viento del noroeste que llega de repente tras un día de calor, sobre todo en primavera y verano. Baja la temperatura y el mar se pone bravo en minutos.',
+        'Es un cambio de tiempo muy rápido típico de la costa del Cantábrico, sobre todo en primavera y verano. Después de un día de calor, entra de repente un viento fuerte desde el mar, la temperatura baja muchos grados en pocos minutos y el mar se pone bravo. Si estás en la playa o en el agua y ves nubes oscuras acercándose por el oeste, sal con tiempo.',
     },
   ],
 };
@@ -45,19 +45,23 @@ export const santander: City = {
 const commonFaq: FaqItem[] = [
   {
     question: '¿Llevo paraguas hoy?',
-    answer: 'Elige arriba el rato que vas a estar en la calle: si la probabilidad de lluvia pasa del 50 %, paraguas.',
+    answer:
+      'Arriba eliges a qué hora sales y a qué hora vuelves, y te decimos si te vas a mojar. Si la probabilidad de lluvia pasa del 50 %, llévate el paraguas. Si además sopla fuerte, también te avisamos: aquí el viento cuenta tanto como la lluvia.',
   },
   {
     question: '¿Va a llover hoy en {ciudad}?',
-    answer: 'Te enseñamos la probabilidad de lluvia de las próximas 4 horas, en tramos de media hora.',
+    answer:
+      'Te enseñamos lo que va a pasar en las próximas 4 horas, en tramos de media hora. Verás tres datos: la probabilidad de lluvia, el viento y las rachas, que son los golpes de viento más fuertes. El color te lo resume: verde, tranquilo; amarillo, atento; rojo, mejor ir preparado.',
   },
   {
     question: '¿Y mañana?',
-    answer: 'Apúntate al aviso: cada día a las 7:30 te decimos si hace falta paraguas para salir de casa.',
+    answer:
+      'La web mira solo las próximas horas, que es cuando la previsión más acierta. Para mañana, apúntate al aviso gratuito: cada día a las 7:30 te llega un correo que te dice si necesitas paraguas para salir de casa. Puedes darte de baja cuando quieras.',
   },
   {
     question: '¿Cuándo no merece la pena el paraguas?',
-    answer: 'Con rachas de más de 60 km/h. Mejor capucha, o acabará del revés antes de llegar a {sitio}.',
+    answer:
+      'Cuando hay rachas de más de 60 km/h: con ese viento el paraguas se da la vuelta o se rompe, y acabará del revés antes de llegar a {sitio}. Mejor un chubasquero o una chaqueta con capucha. Entre 40 y 60 km/h aguanta, pero agárralo bien en las esquinas y cerca del mar.',
   },
 ];
 
